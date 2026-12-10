@@ -1,0 +1,15 @@
+Shoot							^X
+*Shot 2 consumes 250 meter to fire
+Jump							^Y
+*Hold to jump higher
+Fly							_AIR^Y
+*You can fly in all eight directions
+SpeedUp							^Z
+*Drains meter when active, deactivates after some time
+*Increases the speed for walking and flying
+Change Shot type					^C
+*Changes the Shot fired with ^X
+Special Shoot						^B
+*Consumes meter to fire a special version of the Shot selected
+*1 costs 500 for a piercing, faster version
+*2 costs 500 for a protective, temporary barrier

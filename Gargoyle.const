@@ -1,0 +1,87 @@
+[Data]
+life = 125;375
+attack = 100
+defence = 100
+power = 500
+fall.defence_up = 0
+liedown.time = 60
+airjuggle = 15
+sparkno = -1
+guard.sparkno = -1
+KO.echo = 0
+volumescale = 100
+IntPersistIndex = 60
+FloatPersistIndex = 40
+
+[Size]
+xscale = 1
+yscale = 1
+stand.sizebox =  -7, -16, 8, 0
+air.sizebox = -7, -16, 8, 0
+height = 0
+attack.dist = 40
+proj.attack.dist = 40
+proj.doscale = 0
+head.pos = 5, -30
+mid.pos = 0,-21
+shadowoffset = 0
+draw.offset = 0,0
+weight = 150
+depth = -4,4
+
+[Velocity]
+walk.fwd  = 1.46875
+walk.back = -1.46875
+run.fwd  = 3.45703125, 0
+run.back = -3.45703125,0
+jump.neu = 0,-5.32421875
+jump.back = -1.46875
+jump.fwd = 1.46875
+runjump.back = -3.45703125,-5.20703125
+runjump.fwd = 3.45703125,-5.20703125
+airjump.neu = 0,-8.1
+airjump.back = -2.55
+airjump.fwd = 2.5
+air.gethit.groundrecover = -0.15,-3.5
+air.gethit.airrecover.mul = .5,.2
+air.gethit.airrecover.add = 0,-4.5
+air.gethit.airrecover.back = -1
+air.gethit.airrecover.fwd = 0
+air.gethit.airrecover.up = -2
+air.gethit.airrecover.down = 1.5
+
+[Movement]
+airjump.num = 0
+airjump.height = 0
+yaccel = 0.15
+stand.friction = 0
+crouch.friction = 0
+stand.friction.threshold = 0
+crouch.friction.threshold = 0
+air.gethit.groundlevel = 0
+air.gethit.groundrecover.ground.threshold = 0
+air.gethit.groundrecover.groundlevel = 0
+air.gethit.airrecover.threshold = -1
+air.gethit.airrecover.yaccel = .35
+air.gethit.trip.groundlevel = 0
+down.bounce.offset = 0, 0
+down.bounce.yaccel = .4
+down.bounce.groundlevel = 0
+down.friction.threshold = 1
+
+;[Constants]
+;tile.xsize = 16
+;tile.ysize = 16
+
+[Quotes]
+victory1 = "No one to speak to."
+victory2 = "Can't find anything."
+victory3 = "Obtained a Vial."
+victory4 = "Obtained Vials."
+victory5 = "Obtained the Fingernail of the Spectre."
+victory6 = "Obtained a Talisman of the Cyclone."
+victory7 = "Acquired the Gremlin Stick.\nA great force is building in your body. You have the power of the Block-Buster."
+victory8 = "You have the Candle of the Poltergeist."
+victory9 = "You have the Armor of the Dragon. Your Vitality level has increased."
+victory10 = "You have the wings of the Falcon. The Wings of the Falcon! They Increase the power of your wings so you can fly longer."
+victory11 = ""

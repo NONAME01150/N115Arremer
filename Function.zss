@@ -1,0 +1,398 @@
+[Function State(i)]
+
+if $i != stateno
+{
+	changestate{value: $i}
+}
+
+[Function Anim(i)]
+
+if $i != anim
+{
+	changeanim{value: $i}
+}
+
+[Function Type(i)]
+
+switch $i
+{
+	case 1:
+	statetypeset{statetype: S}
+	case 2:
+	statetypeset{statetype: C}
+	case 3:
+	statetypeset{statetype: A}
+	case 4:
+	statetypeset{statetype: L}
+	case 5:
+	statetypeset{movetype: A}
+	case 6:
+	statetypeset{movetype: I}
+	case 7:
+	statetypeset{movetype: H}
+	case 8:
+	statetypeset{physics: S}
+	case 9:
+	statetypeset{physics: C}
+	case 10:
+	statetypeset{physics: A}
+	case 11:
+	statetypeset{physics: N}
+}
+
+[Function Overflow(max,min,i,i2)]
+
+if var($i) >= $max || var($i) <= $min
+{
+	if $i2 > -1
+	{
+		var($i2) := var($i2) + 1 * sign(var($i));
+	}
+	var($i) := var($i) - $max * sign(var($i));
+}
+
+[Function ProjHelper(i)]
+
+if inputtime(U) > 0
+{
+	let a = 1;
+	if inputtime(F) > 0
+	{
+		let a = 3;
+	}
+}
+else if inputtime(D) > 0
+{
+	let a = 2;
+	if inputtime(F) > 0
+	{
+		let a = 4;
+	}
+}
+else
+{
+	let a = 0;
+}
+
+switch $i
+{
+	case 0; 10:
+	helper{helpertype: normal;
+	name: "Fire";
+	id: 1000 + 1000 * ($i = 10);
+	pos: 5,-21;
+	postype: p1;
+	facing: 1;
+	stateno: 1000;
+	ownpal: 1;
+	immortal: 0}
+	playerid(lastplayerid),var(0) := 2 + ($i = 10);
+	playerid(lastplayerid),map(_N115_ObjectID) := 1;
+	modifyplayer{lifemax: 30 + 15 * ($i = 10); redirectid: lastplayerid}
+	playsnd{value: S0,0 + 5 * ($i = 10)}
+	case 1:
+	helper{helpertype: normal;
+	name: "Blue Killers Spawner";
+	id: 1000;
+	pos: 5,-21;
+	postype: p1;
+	facing: 1;
+	stateno: 1010;
+	ownpal: 1;
+	immortal: 0}
+	playerid(lastplayerid),var(0) := cond(gametime % 15 < 7, 0, 1);
+	playerid(lastplayerid),var(1) := $a;
+	playerid(lastplayerid),map(_N115_ObjectID) := 2;
+	modifyplayer{lifemax: 30; redirectid: lastplayerid}
+	playsnd{value: S0,3}	
+	case 11:
+	for i = 0; 7; 1
+	{
+		helper{helpertype: normal;
+		name: "Blue Killers SP";
+		id: 2000;
+		pos: 0,-21;
+		postype: p1;
+		facing: 1;
+		stateno: 1016;
+		ownpal: 1;
+		immortal: 0}
+		playerid(lastplayerid),map(_N115_ObjectID) := 2;
+		playerid(lastplayerid),map(anglelocation) := 29 * $i;
+		playerid(lastplayerid),map(rotationspeed) := 0.2;
+		modifyplayer{lifemax: 120; redirectid: lastplayerid}
+		if 0
+		{
+			switch $i
+			{
+				case 0:
+				playerid(lastplayerid),var(0) := 0;
+				playerid(lastplayerid),var(1) := -3;
+				playerid(lastplayerid),map(circletime) := 0;
+				case 1:
+				playerid(lastplayerid),var(0) := 3;
+				playerid(lastplayerid),var(1) := -2;
+				playerid(lastplayerid),map(circletime) := 4;
+				case 2:
+				playerid(lastplayerid),var(0) := 4;
+				playerid(lastplayerid),var(1) := 0;
+				playerid(lastplayerid),map(circletime) := 8;
+				case 3:
+				playerid(lastplayerid),var(0) := 3;
+				playerid(lastplayerid),var(1) := 2;
+				playerid(lastplayerid),map(circletime) := 12;
+				case 4:
+				playerid(lastplayerid),var(0) := 0;
+				playerid(lastplayerid),var(1) := 3;
+				playerid(lastplayerid),map(circletime) := 16;
+				case 5:
+				playerid(lastplayerid),var(0) := -3;
+				playerid(lastplayerid),var(1) := 2;
+				playerid(lastplayerid),map(circletime) := 20;
+				case 6:
+				playerid(lastplayerid),var(0) := -4;
+				playerid(lastplayerid),var(1) := 0;
+				playerid(lastplayerid),map(circletime) := 24;
+				case 7:
+				playerid(lastplayerid),var(0) := -3;
+				playerid(lastplayerid),var(1) := -2;
+				playerid(lastplayerid),map(circletime) := 28;
+			}
+		}
+	}
+	playsnd{value: S0,5}
+}
+
+[Function OutScreen()]
+
+if screenpos x > gamewidth + 20 || screenpos x < -20 / camerazoom ||
+screenpos y > gameheight + 20 || screenpos y < -20 / camerazoom
+{
+	map(_N115_OutofScreen) := 1;
+}
+else
+{
+	map(_N115_OutofScreen) := 0;
+}
+
+[Function OutBounds()]
+
+let a = stagevar(playerinfo.leftbound);
+let b = stagevar(playerinfo.rightbound);
+
+if pos x + camerapos x <= $a || pos x + camerapos x >= $b
+{
+	map(_N115_OutofBounds) := 1;
+}
+else
+{
+	map(_N115_OutofBounds) := 0;
+}
+
+[Function ArremerCode()]
+
+if !map(_N115_ObjectID)
+{
+	switch stateno
+	{
+		case 0; 200:
+		velset{x: 0; y: 0; z: 0}
+		Call Type(6);
+
+		if stateno = 0
+		{
+			if anim != [0,1]
+			{
+				Call Anim(0);
+			}
+			if time = 180
+			{
+				Call Anim(1);
+			}
+		}
+		else
+		{
+			if !time
+			{
+				changeanim{value: 200}
+				Call ProjHelper(map(_N115_ShotType) + 10 * (inputtime(b) = 1));
+			}
+			if !animtime
+			{
+				Call State(0);
+			}
+		}
+
+		if statetype != S
+		{
+			Call Type(1);
+		}
+
+		map(_N115_Fly_Timer) := map(RedArremerWing);
+
+		case 40; 600:
+		velset{x: 0; z: 0}
+		Call Type(3);
+
+		if stateno = 600
+		{
+			if !time
+			{
+				changeanim{value: 600}
+				Call ProjHelper(map(_N115_ShotType) + 10 * (inputtime(b) = 1));
+			}
+			if !animtime
+			{
+				Call State(40);
+			}
+		}
+		if inputtime(F) > 0
+		{
+			posadd{x: 1 * map(_N115_SpeedUp)}
+		}
+		if map(_N115_Flying)
+		{
+			velset{y: 0}
+			posadd{y: (1 * (inputtime(D) > 0) - 1 * (inputtime(U) > 0)) * map(_N115_SpeedUp)}
+			if stateno = 40
+			{
+				Call Anim(41);
+			}
+			map(_N115_Fly_Timer) := map(_N115_Fly_Timer) - 1;
+			if map(_N115_Fly_Timer) <= 0 || inputtime(y) = 1
+			{
+				map(_N115_Flying) := 0;
+				if stateno = 40
+				{
+					changeanim{value: 40; elem: 3}
+				}
+			}
+			posfreeze{value: 1}
+		}
+		else
+		{
+			if map(_N115_JumpDelay) = 0
+			{
+				veladd{y: 0.15}
+			}
+			else
+			{
+				map(_N115_JumpDelay) := map(_N115_JumpDelay) - 1;
+			}
+			if prevstateno != stateno && vel y = 0
+			{
+				map(_N115_JumpDelay) := 4;
+			}
+			if vel y > 2.5
+			{
+				velset{y: 2.5}
+			}
+			if vel y < 0 && inputtime(y) < 0
+			{
+				velset{y: 0}
+			}
+			if stateno = 40
+			{
+				Call Anim(40);
+			}
+			if map(_N115_Fly_Timer) > 0 && inputtime(y) = 1 && time
+			{
+				map(_N115_Flying) := 1;
+			}
+		}
+		if time
+		{
+			if pos y >= 0
+			{
+				posset{y: 0}
+				velset{y: 0}
+				map(_N115_Flying) := 0;
+				Call State(0);
+			}
+		}
+	}
+}
+
+[Function AiThink()]
+
+if gametime % map(N115_AiTime) = 0
+{
+	map(_N115_Current_Ai_Code) := 1;
+	map(N115_AiTime) := 60;
+	let a = floor((pos x + camerapos x));
+	let b = floor((p2,pos x + p2,camerapos x));
+	if ($b - $a) * facing < 0
+	{
+		turn{}
+	}
+	if gametime & 16
+	{
+		map(_N115_Current_Ai_PosX) := floor((p2,pos x + p2,camerapos x) / const(tile.xsize)) - randomrange(-2,2);
+	}
+	else if gametime & 32
+	{
+		map(_N115_Current_Ai_PosX) := floor((p2,pos x + p2,camerapos x) / const(tile.xsize)) - randomrange(-5,5);
+	}
+}
+
+[Function AiCode()]
+
+if 0 && ailevel && !pausetime && roundstate = 2
+{
+	let a = floor((pos x + camerapos x) / const(tile.xsize));
+	let b = floor((pos y + groundlevel) / const(tile.ysize));
+	if map(_N115_AiThink) & 2 && numpartner
+	{
+		for i = 0; numpartner - 1; 1
+		{
+			if playeridexist(partner($i),id) && partner($i),alive
+			{
+				let c = floor((partner,pos x + partner,camerapos x) / const(tile.xsize));
+				let d = floor((partner,pos y + partner,groundlevel) / const(tile.ysize));
+				break;
+			}
+		}
+		let walk = ($c - $a) * facing;
+		if $walk != 0
+		{
+			if $walk > 0
+			{
+				assertinput{flag: F}
+			}
+			else
+			{
+				assertinput{flag: B}
+			}
+		}
+	}
+	#if map(_N115_AiThink) & 1
+	#{
+		if numenemy
+		{
+			let c = floor((p2,pos x + p2,camerapos x) / const(tile.xsize));
+			let d = floor((p2,pos y + p2,groundlevel) / const(tile.ysize));
+		}
+		let walk = (map(_N115_Current_Ai_PosX) - $a) * facing;
+		switch map(_N115_Current_Ai_Code)
+		{
+			case 1:
+			if $walk != 0
+			{
+				if $walk > 0
+				{
+					assertinput{flag: F}
+				}
+				else
+				{
+					assertinput{flag: B}
+				}
+			}
+			else
+			{
+				map(_N115_Current_Ai_Code) := 0;
+			}
+		}
+	#}
+
+	Call AiThink();
+}

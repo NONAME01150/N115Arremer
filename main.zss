@@ -1,0 +1,973 @@
+[StateDef 5900;]
+
+if !RoundsExisted
+{
+	remappal{source: 1,1;
+	dest: 1,palno}
+}
+changeanim{value: 1}
+changestate{value: 0}
+
+[StateDef 0;]
+
+Call ArremerCode();
+
+[StateDef 20;]
+
+Call Anim(20);
+Call Type(6);
+
+posadd{x: 1 * map(_N115_SpeedUp)}
+
+if statetype != S
+{
+	Call Type(1);
+}
+
+if inputtime(F) < 0
+{
+	Call State(0);
+}
+
+map(_N115_Fly_Timer) := map(RedArremerWing);
+
+[StateDef 40;]
+
+Call ArremerCode();
+
+[StateDef 50;]
+
+ctrlset{value: 1}
+Call State(40);
+
+[StateDef 52;]
+
+Call State(0);
+
+[StateDef 170;]
+
+[StateDef 175;]
+
+[StateDef 180;]
+
+if !time && decisiveround
+{
+	Call Anim(20);
+	if !ailevel
+	{
+		playsnd{value: 180,0}
+		let a = randomrange(1,4);
+		VictoryQuote{value: $a}
+		if $a > 2
+		{
+			let b = randomrange(1,6) * 1000;
+			if $a = 3
+			{
+				let b = 1000;
+			}
+			scoreadd{value: $b}
+		}
+	}
+	else
+	{
+		VictoryQuote{value: 11}
+	}
+}
+
+[StateDef 200;]
+
+Call ArremerCode();
+
+[StateDef 600;]
+
+Call ArremerCode();
+
+[StateDef 800;]
+
+Call Anim(800);
+Call Type(3);
+Call Type(7);
+posfreeze{value: 1}
+
+if time % 4 = [0,1]
+{
+	assertspecial{flag: invisible}
+}
+
+if !alive
+{
+	call State(5150);
+}
+
+if time >= 16
+{
+	ctrlset{value: 1}
+	NotHitBy{value: SCA;
+	time: 63}
+	if pos y >= 0
+	{
+		posset{y: 0}
+		Call State(0);
+	}
+	else
+	{
+		Call State(40);
+	}
+}
+
+[StateDef 1000;]
+
+posadd{x: var(0); y: var(1); z: var(2)}
+if !time || movecontact % 15 = 0
+{
+	if !time
+	{
+		if helpervar(id) != 1000
+		{
+			remappal{source: 1,1;
+			dest: 2,1}
+		}
+		else
+		{
+			remappal{source: 1,1;
+			dest: parent,map(_N115_Pal_Group), parent,map(_N115_Pal_Index)}
+		}
+	}
+	if movecontact % 15 = 0 && movecontact
+	{
+		map(ScoreAdd) := map(ScoreAdd) + 50;
+	}
+	sprpriority{value: parent,sprpriority + 1}
+	hitdef{attr: A,NP;
+	hitflag: MAF;
+	guardflag: MA;
+	priority: 1, hit;
+	damage: lifemax,lifemax / 8;
+	hitsound: S0,1;
+	guardsound: S0,2;
+	hitonce: 0;
+	guard.kill: 0;
+	numhits: 0;
+	getpower: 0,0;
+	ignorereversaldef: 1;
+	#keepstate: 1;
+	score: 100 + map(ScoreAdd),0}
+}
+Call Anim(1000);
+Call Type(3);
+Call Type(5);
+Call Type(11);
+
+if helpervar(id) = 1000 && movecontact = 1
+{
+	lifeset{value: life - lifemax}
+}
+
+Call OutScreen();
+Call OutBounds();
+
+if map(_N115_OutofScreen) || map(_N115_OutofBounds) || moveguarded || !alive
+{
+	destroyself{}
+}
+
+[StateDef 1010;]
+
+Call Anim(-2);
+Call Type(3);
+Call Type(6);
+Call Type(11);
+
+map(_N115_GiveUp) := 0;
+if !time
+{
+	for i = 0; 2; 1
+	{
+		helper{helpertype: normal;
+		name: "Blue Killer";
+		id: 1001;
+		pos: 0,0;
+		postype: p1;
+		facing: 1;
+		stateno: 1011;
+		ownpal: 1;
+		immortal: 0}
+		switch $i
+		{
+			case 0:
+			if !var(0)
+			{
+				playerid(lastplayerid),var(0) := 0;
+				playerid(lastplayerid),var(1) := -2;
+			}
+			else
+			{
+				playerid(lastplayerid),var(0) := 0;
+				playerid(lastplayerid),var(1) := 2;
+			}
+			case 1:
+			if !var(0)
+			{
+				playerid(lastplayerid),var(0) := -2;
+				playerid(lastplayerid),var(1) := 2;
+			}
+			else
+			{
+				playerid(lastplayerid),var(0) := -2;
+				playerid(lastplayerid),var(1) := -2;
+			}
+			case 2:
+			if !var(0)
+			{
+				playerid(lastplayerid),var(0) := 2;
+				playerid(lastplayerid),var(1) := 2;
+			}
+			else
+			{
+				playerid(lastplayerid),var(0) := 2;
+				playerid(lastplayerid),var(1) := -2;
+			}
+		}
+		if 0
+		{
+			let a = randomrange(0,2);
+			switch $a
+			{
+				case 0:
+				playerid(lastplayerid),var(2) := 4;
+				playerid(lastplayerid),var(3) := 1;
+				playerid(lastplayerid),var(4) := 2;
+				playerid(lastplayerid),var(5) := 3;
+				case 1:
+				playerid(lastplayerid),var(2) := 4;
+				playerid(lastplayerid),var(3) := 0;
+				playerid(lastplayerid),var(4) := 2;
+				playerid(lastplayerid),var(5) := 1;
+				case 2:
+				playerid(lastplayerid),var(2) := 2;
+				playerid(lastplayerid),var(3) := -1;
+				playerid(lastplayerid),var(4) := 1;
+				playerid(lastplayerid),var(5) := 3;
+			}
+		}
+		switch var(1)
+		{
+			case 0:
+			playerid(lastplayerid),var(2) := 2;
+			playerid(lastplayerid),var(3) := -1;
+			playerid(lastplayerid),var(4) := 1;
+			playerid(lastplayerid),var(5) := 8;
+			case 1:
+			playerid(lastplayerid),var(2) := 1;
+			playerid(lastplayerid),var(3) := -2;
+			playerid(lastplayerid),var(4) := 2;
+			playerid(lastplayerid),var(5) := 1;
+			case 2:
+			playerid(lastplayerid),var(2) := 1;
+			playerid(lastplayerid),var(3) := 2;
+			playerid(lastplayerid),var(4) := 2;
+			playerid(lastplayerid),var(5) := 1;
+			case 3:
+			playerid(lastplayerid),var(2) := 2;
+			playerid(lastplayerid),var(3) := -2;
+			playerid(lastplayerid),var(4) := 1;
+			playerid(lastplayerid),var(5) := 1;
+			case 4:
+			playerid(lastplayerid),var(2) := 2;
+			playerid(lastplayerid),var(3) := 2;
+			playerid(lastplayerid),var(4) := 1;
+			playerid(lastplayerid),var(5) := 1;
+		}
+		remappal{source: 1,1;
+		dest: parent,map(_N115_Pal_Group), parent,map(_N115_Pal_Index);
+		redirectid: lastplayerid}
+		playerid(lastplayerid),map(_N115_ObjectID) := 3;
+		modifyplayer{lifemax: 15; redirectid: lastplayerid}
+		var(20 + $i) := lastplayerid;
+	}
+}
+if time > 16
+{
+	for i = 0; 2; 1
+	{
+		if !playeridexist(var(20 + $i))
+		{
+			map(_N115_GiveUp) := map(_N115_GiveUp) + 1;
+		}
+	}
+	if map(_N115_GiveUp) >= 3
+	{
+		destroyself{}
+	}
+}
+
+[StateDef 1011;]
+
+hitoverride{attr: SCA,AA,AP,AT;
+time: 900;
+keepstate: 1}
+Call Anim(1010);
+Call Type(3);
+if hitoverridden
+{
+	Call Type(7);
+}
+else
+{
+	Call Type(5);
+}
+Call Type(11);
+
+if !time || movecontact % 30 = 0
+{
+	sprpriority{value: parent,sprpriority + 1}
+	hitdef{attr: A,SP;
+	hitflag: MAF;
+	guardflag: MA;
+	priority: 1, hit;
+	damage: lifemax,lifemax / 8;
+	hitsound: S0,1;
+	guardsound: S0,2;
+	hitonce: 0;
+	guard.kill: 0;
+	numhits: 0;
+	getpower: 0,0;
+	ignorereversaldef: 1;
+	#keepstate: 1;
+	score: 100,0}
+}
+if movehit = 1
+{
+	lifeset{value: life - lifemax / 3}
+}
+else if moveguarded = 1
+{
+	lifeset{value: life - lifemax / 2}
+}
+if time < 8
+{
+	posadd{x: var(0); y: var(1)}
+}
+else if time > 16
+{
+	if time % var(4) = 0
+	{
+		posadd{x: var(2)}
+	}
+	if gametime % var(5) = 0
+	{
+		posadd{y: var(3)}
+	}
+}
+
+Call OutScreen();
+Call OutBounds();
+
+if !alive || !parent,parent,alive
+{
+	Call State(1012);
+}
+
+if map(_N115_OutofScreen) || map(_N115_OutofBounds)
+{
+	destroyself{}
+}
+
+[StateDef 1012;]
+
+Call Anim(1011);
+
+if !animtime
+{
+	destroyself{}
+}
+
+[StateDef 1015;]
+
+hitoverride{attr: SCA,AA,AP,AT;
+time: 900;
+keepstate: 1}
+Call Anim(1010);
+Call Type(3);
+if hitoverridden
+{
+	Call Type(7);
+}
+else
+{
+	Call Type(5);
+}
+Call Type(11);
+
+if !time
+{
+	sprpriority{value: parent,sprpriority - 1}
+	remappal{source: 1,1;
+	dest: 2, 1}
+}
+
+Call OutScreen();
+Call OutBounds();
+
+if !alive
+{
+	posadd{x: map(offsetx); y: map(offsety)}
+	Call State(1012);
+}
+
+if !map(CircleEnd)
+{
+	if !time || movecontact % 20 = 0
+	{
+		hitdef{attr: A,SP;
+		hitflag: MAF;
+		guardflag: MA;
+		priority: 1, hit;
+		damage: 1,0;
+		hitsound: S0,1;
+		guardsound: S0,2;
+		hitonce: 1;
+		guard.kill: 0;
+		numhits: 0;
+		getpower: 0,0;
+		ignorereversaldef: 1;
+		score: 0,0}
+	}
+	if movecontact = 1
+	{
+		lifeset{value: life - 3}
+	}
+	if time < 8
+	{
+		map(offsetx) := map(offsetx) + var(0);
+		map(offsety) := map(offsety) + var(1);
+	}
+	else
+	{
+		if !map(circledelay)
+		{
+			if map(circletime) % 4 = 3
+			{
+				map(circledelay) := 1;
+			}
+			map(circletime) := map(circletime) + 1;
+			map(circletime) := map(circletime) % 32;
+		}
+		else
+		{
+			map(circledelay) := map(circledelay) - 1;
+		}
+
+		if 1
+		{
+			switch map(circletime)
+			{
+				case 1;2;3:
+					map(offsetx) := map(offsetx) + 8;
+					if map(circletime) = 2
+					{
+						map(offsety) := map(offsety) + 8;
+					}
+				case 5;6;7:
+					if map(circletime) = 6
+					{
+						map(offsetx) := map(offsetx) + 8;
+					}
+					else
+					{
+						map(offsety) := map(offsety) + 8;
+					}
+				case 9;10;11:
+					if map(circletime) = 10
+					{
+						map(offsetx) := map(offsetx) - 8;
+					}
+					else
+					{
+						map(offsety) := map(offsety) + 8;
+					}
+				case 13;14;15:
+					map(offsetx) := map(offsetx) - 8;
+					if map(circletime) = 14
+					{
+						map(offsety) := map(offsety) + 8;
+					}
+				case 17;18;19:
+					map(offsetx) := map(offsetx) - 8;
+					if map(circletime) = 18
+					{
+						map(offsety) := map(offsety) - 8;
+					}
+				case 21;22;23:
+					if map(circletime) = 22
+					{
+						map(offsetx) := map(offsetx) - 8;
+					}
+					else
+					{
+						map(offsety) := map(offsety) - 8;
+					}
+				case 25;26;27:
+					if map(circletime) = 26
+					{
+						map(offsetx) := map(offsetx) + 8;
+					}
+					else
+					{
+						map(offsety) := map(offsety) - 8;
+					}
+				case 29;30;31:
+					map(offsetx) := map(offsetx) + 8;
+					if map(circletime) = 30
+					{
+						map(offsety) := map(offsety) - 8;
+					}
+			}
+			if 0
+			{
+				text{removetime: 1;
+				layerno: 1;
+				localcoord: 320,240;
+				text: "%v\n%v";
+				params: map(offsetx),map(offsety);
+				font: 0;
+				bank: 0;
+				align: 1;
+				angle: 0;
+				pos: screenpos x + map(offsetx),screenpos y - 32 + map(offsety);
+				scale: 1,1;
+				color: 256,256,256,256}
+			}
+		}
+	}
+	bindtoparent{time: 1;
+	facing: 1;
+	pos: Const(Size.Mid.Pos.X),Const(Size.Mid.Pos.Y)}
+	offset{x: map(offsetx); y: map(offsety)}
+}
+else
+{
+	if map(_N115_OutofScreen) || map(_N115_OutofBounds)
+	{
+		destroyself{}
+	}
+}
+
+[StateDef 1016;]
+
+hitoverride{attr: SCA,AA,AP,AT;
+time: 900;
+keepstate: 1}
+Call Anim(1010);
+Call Type(3);
+if hitoverridden
+{
+	Call Type(7);
+}
+else
+{
+	Call Type(5);
+}
+Call Type(11);
+
+if !time
+{
+	sprpriority{value: parent,sprpriority + 1}
+	remappal{source: 1,1;
+	dest: 2, 1}
+}
+
+Call OutBounds();
+
+if !alive || !parent,alive
+{
+	bindtoparent{facing: 1;
+	time: 1;
+	pos: (Cos(map(anglelocation)) *min(time * 0.33,24 + map(circleend)) ) * facing, Sin(map(anglelocation))*min(time * 0.33,24 + map(circleend)) + const(size.mid.pos.y)}
+	Call State(1012);
+}
+
+if !map(circleend)
+{
+	if !time || movecontact % 20 = 0
+	{
+		hitdef{attr: A,SP;
+		hitflag: MAF;
+		guardflag: MA;
+		priority: 1, hit;
+		damage: 1,0;
+		hitsound: S0,1;
+		guardsound: S0,2;
+		hitonce: 1;
+		guard.kill: 0;
+		numhits: 0;
+		getpower: 0,0;
+		ignorereversaldef: 1;
+		score: 0,0}
+	}
+	if movecontact = 1
+	{
+		lifeset{value: life - 3}
+	}
+	bindtoparent{facing: 1;
+	time: 1;
+	pos: 0, const(size.mid.pos.y)}
+	offset{x: Cos(map(anglelocation)) *min(time * 0.33,24); y: Sin(map(anglelocation))*min(time * 0.33,24)}
+	if (time = 256)
+	{
+		map(circleend) := 1;
+	}
+}
+else
+{
+	if !time || movecontact % 20 = 0
+	{
+		hitdef{attr: A,SP;
+		hitflag: MAF;
+		guardflag: MA;
+		priority: 1, hit;
+		damage: lifemax / 8,lifemax / 8;
+		hitsound: S0,1;
+		guardsound: S0,2;
+		hitonce: 1;
+		guard.kill: 0;
+		numhits: 0;
+		getpower: 0,0;
+		ignorereversaldef: 1;
+		score: 0,0}
+	}
+	if movecontact = 1
+	{
+		lifeset{value: life - lifemax / 4}
+	}
+	if (time % 256) & 16
+	{
+		map(circleend) := map(circleend) + 1;
+		map(rotationspeed) := map(rotationspeed) + 0.00005;
+	}
+	bindtoparent{facing: 1;
+	time: 1;
+	pos: Cos(map(anglelocation)) *min(time * 0.33,24 + map(circleend)), Sin(map(anglelocation))*min(time * 0.33,24 + map(circleend)) + const(size.mid.pos.y)}
+	if screenpos x > gamewidth + 120 || screenpos x < -120 / camerazoom ||
+	screenpos y > gameheight + 120 || screenpos y < -120 / camerazoom ||
+	map(_N115_OutofBounds)
+	{
+		destroyself{}
+	}
+}
+
+map(anglelocation) := map(anglelocation) + map(rotationspeed);
+
+[StateDef 5150;]
+
+velset{x: 0; y: 0; z: 0}
+assertspecial{flag: invisible}
+
+if !time
+{
+	explod{anim: 801;
+	ID: 5001;
+	postype: p1;
+	pos: 0,-17;
+	facing: 1;
+	removetime: -2;
+	angle: angle;
+	ownpal: 0;
+	#remappal: -1,0;
+	ignorehitpause: 1;
+	syncid: id;
+	synclayer: 0;
+	syncparams: 1}
+}
+
+[StateDef -3;]
+
+if ctrl && alive
+{
+	if inputtime(B) > 0
+	{
+		turn{}
+	}
+	if inputtime(F) > 0 && stateno != 200
+	{
+		if statetype != A
+		{
+			Call State(20);
+		}
+	}
+	if inputtime(c) = 1
+	{
+		map(_N115_ShotType) := map(_N115_ShotType) + 1;
+		map(_N115_ShotType) := map(_N115_ShotType) % 2;
+		map(_N115_ShotTypeDisplayTimer) := 60;
+	}
+	if inputtime(x) = 1 && map(_N115_ShotsLeft) > 0 && power >= var(6 + map(_N115_ShotType)) ||
+	inputtime(b) = 1 && power >= var(16 + map(_N115_ShotType))
+	{
+		if inputtime(b) = 1
+		{
+			poweradd{value: -var(16 + map(_N115_ShotType))}
+		}
+		else
+		{
+			poweradd{value: -var(6 + map(_N115_ShotType))}
+		}
+		if statetype != A
+		{
+			changestate{value: 200}
+		}
+		else
+		{
+			changestate{value: 600}
+		}
+	}
+	if inputtime(y) = [1,4] || pos y < 0
+	{
+		if statetype != A
+		{
+			velset{y: map(RedArremerJump)}
+			map(_N115_Flying) := 0;
+			map(_N115_JumpDelay) := 0;
+			Call State(40);
+		}
+	}
+	if inputtime(z) = 1 && power >= 250 && !map(_N115_SpeedUpTimer) && !map(_N115_SpeedUpTimerCooldown)
+	{
+		map(_N115_SpeedUpTimer) := 127;
+	}
+}
+
+[StateDef -4;]
+
+assertspecial{flag: noautoturn;
+flag2: noaibuttonjam;
+flag3: nohardcodedkeys;
+flag4: SizePushOnly;
+flag5: NoFallDefenceUp;
+flag6: NoIntroReset}
+
+map(_N115_ShotsLeft) := var(map(_N115_ShotType)) - numhelper(1000);
+
+Call AiCode();
+
+[StateDef +1;]
+
+if !map(_N115_ObjectID)
+{
+	if alive
+	{
+		if !incustomstate
+		{
+			if map(_N115_SpeedUpTimer) && !pausetime
+			{
+				playerpush{value: 0}
+				map(_N115_SpeedUp) := 2.5;
+				map(_N115_SpeedUpTimer) := map(_N115_SpeedUpTimer) - 1;
+				Call Type(5);
+				overrideclsn{group: clsn1;
+				index: 0;
+				rect: ClsnVar(clsn2, 0, Back) - 8, ClsnVar(clsn2, 0, Top) - 8, ClsnVar(clsn2, 0, Front) + 8, ClsnVar(clsn2, 0, Bottom) + 8}
+				if !isasserted(invisible)
+				{
+					explod{anim: anim;
+					ID: 6000;
+					postype: p1;
+					pos: 0,0;
+					facing: 1;
+					removetime: 6;
+					angle: angle;
+					ownpal: 1;
+					#remappal: 1,palno;
+					#shadow: -1,0,0;
+					ignorehitpause: 1;
+					palfx.time: 16;
+					#palfx.add: 128,128,0;
+					#palfx.mul: 256,256,256;
+					#palfx.color: 128;
+					palfx.hue: -min(map(_N115_SpeedUpTimer), 63);
+					animelem: animelemno(0);
+					animfreeze: 1;
+					syncid: id;
+					synclayer: 1;
+					syncparams: 0}
+				}
+				if map(_N115_SpeedUpTimer) = 1
+				{
+					map(_N115_SpeedUpTimerCooldown) := 40;
+				}
+				if !ishelper
+				{
+					poweradd{value: -2}
+				}
+				if movetype != H && map(_N115_SpeedUpTimer) % 20 = 0
+				{
+					hitdef{attr: S,SA;
+					hitflag: MAF;
+					#guardflag: MA;
+					priority: 1, hit;
+					damage: 15,0;
+					hitsound: S0,1;
+					guardsound: S0,2;
+					hitonce: 0;
+					guard.kill: 0;
+					numhits: 0;
+					getpower: 0,0;
+					#ignorereversaldef: 1;
+					score: 100,0}
+				}
+			}
+			else
+			{
+				map(_N115_SpeedUp) := 1;
+			}
+			if pos y >= 0
+			{
+				posset{y: 0}
+			}
+			if movetype = H || stateno = [5000,5149] || stateno = [5200,5210]
+			{
+				if alive
+				{
+					Call State(800);
+				}
+				else
+				{
+					Call State(5150);
+				}
+			}
+			if map(_N115_ShotTypeDisplayTimer) > 0
+			{
+				map(_N115_ShotTypeDisplayTimer) := map(_N115_ShotTypeDisplayTimer) - 1;
+				explod{anim: cond(map(_N115_ShotType) = 0, 1000, 1010);
+				ID: 6001;
+				postype: p1;
+				pos: 0,-46;
+				facing: facing;
+				removetime: 1;
+				ownpal: 1;
+				ignorehitpause: 1;
+				animelem: 2;
+				animfreeze: 1;
+				syncid: id;
+				synclayer: 1;
+				syncparams: 0}
+			}
+			Call Type(11);
+		}
+		else
+		{
+			assertspecial{flag: invisible}
+			explod{anim: 800;
+			ID: 5000;
+			postype: p1;
+			pos: 0,0;
+			facing: 1;
+			removetime: 1;
+			angle: angle;
+			ownpal: 0;
+			#remappal: -1,0;
+			ignorehitpause: 1;
+			syncid: id;
+			synclayer: 0;
+			syncparams: 1}
+		}
+	}
+	else
+	{
+		if incustomstate
+		{
+			selfstate{value: 5150}
+		}
+		else if movetype = H || stateno = [5000,5149] || stateno = [5200,5210]
+		{
+			if alive
+			{
+				Call State(800);
+			}
+			else
+			{
+				Call State(5150);
+			}
+		}
+		playerpush{value: 0}
+		NotHitBy{value: SCA;
+		time: 1}
+	}
+
+	if map(_N115_SpeedUpTimerCooldown)
+	{
+		map(_N115_SpeedUpTimerCooldown) := map(_N115_SpeedUpTimerCooldown) - 1;
+	}
+
+	if map(_N115_OldPower) = power
+	{
+		map(_N115_PowerRecover) := map(_N115_PowerRecover) + 1;
+	}
+	else
+	{
+		map(_N115_PowerRecover) := 0;
+	}
+
+	if map(_N115_PowerRecover) > 120
+	{
+		poweradd{value: 4}
+	}
+	else if map(_N115_PowerRecover) > 60
+	{
+		poweradd{value: 3}
+	}
+	else if map(_N115_PowerRecover) > 30
+	{
+		poweradd{value: 2}
+	}
+
+	map(_N115_OldPower) := power;
+
+	if map(_N115_Pal_Group) <= 0 || map(_N115_Pal_Index) <= 0
+	{
+		map(_N115_Pal_Group) := 1;
+		map(_N115_Pal_Index) := palno;
+	}
+
+	switch map(RedArremerPower)
+	{
+		default:
+		map(RedArremerJump) := -3;
+		map(RedArremerWing) := 63;
+		map(RedArremerLife) := Const(Data.Life) * 3;
+		map(RedArremerMagic) := Const(Data.Power);
+		case 1:
+		map(RedArremerJump) := -3.60;
+		map(RedArremerWing) := 63;
+		map(RedArremerLife) := Const(Data.Life) * 3;
+		map(RedArremerMagic) := Const(Data.Power) * 1.5;
+		case 2:
+		map(RedArremerJump) := -3.60;
+		map(RedArremerWing) := 63;
+		map(RedArremerLife) := Const(Data.Life) * 4;
+		map(RedArremerMagic) := Const(Data.Power) * 1.5;
+		case 3:
+		map(RedArremerJump) := -3.60;
+		map(RedArremerWing) := 127;
+		map(RedArremerLife) := Const(Data.Life) * 4;
+		map(RedArremerMagic) := Const(Data.Power) * 1.5;
+	}
+
+	if roundstate != 2
+	{
+		NotHitBy{value: SCA;
+		time: 1}
+		var(0) := 1;
+		var(1) := 2;
+		var(7) := 250;
+		var(16) := 500;
+		var(17) := 500;
+		map(_N115_SpeedUpTimer) := 0;
+		if roundstate < 2
+		{
+			map(RedArremerPower) := 3;
+			modifyplayer{lifemax: map(RedArremerLife); powermax: map(RedArremerMagic)}
+			lifeset{value: lifemax}
+		}
+	}
+}

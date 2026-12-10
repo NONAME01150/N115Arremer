@@ -1,0 +1,24 @@
+[Info]
+name = "N115Arremer"
+displayname = "Red Arremer"
+lifebarname = "Red Arremer"
+versiondate = 10,12,2026
+ikemenversion = 1.0
+author = "NONAME01150"
+pal.defaults = 1
+localcoord = 320,240
+
+[Files]
+;cmd     = kfm.cmd
+cns     = Gargoyle.const
+st = Function.zss
+st2      = main.zss
+stcommon = common1.cns.zss
+sprite  = Gargoyle.sff
+anim    = Gargoyle.air
+sound   = Gargoyle.snd
+movelist = movelist.txt
+
+[Arcade]
+;intro.storyboard = 
+;ending.storyboard = 
